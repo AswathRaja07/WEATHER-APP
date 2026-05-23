@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --background: 8 18 31;
+  --foreground: 239 246 255;
+  --muted: 148 163 184;
+  --card: 10 23 40;
+  --border: 148 163 184 / 0.16;
+  --shadow: 2 132 199;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Manrope', sans-serif;
+  color: rgb(var(--foreground));
+  background:
+    radial-gradient(circle at top left, rgba(14, 165, 233, 0.22), transparent 30%),
+    radial-gradient(circle at top right, rgba(34, 211, 238, 0.14), transparent 24%),
+    linear-gradient(180deg, #07111e 0%, #0a1727 48%, #08101a 100%);
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(14, 165, 233, 0.35);
+  color: white;
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-white/10 bg-white/10 backdrop-blur-xl shadow-glass;
+  }
+
+  .glass-card {
+    @apply rounded-3xl border border-white/10 bg-white/10 backdrop-blur-xl shadow-glass;
+  }
+
+  .ocean-gradient {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.95), rgba(2, 132, 199, 0.78), rgba(8, 47, 73, 0.72));
+  }
+
+  .rain-gradient {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 64, 175, 0.76), rgba(14, 165, 233, 0.4));
+  }
+
+  .snow-gradient {
+    background: linear-gradient(135deg, rgba(236, 254, 255, 0.2), rgba(14, 165, 233, 0.34), rgba(15, 118, 110, 0.28));
+  }
+
+  .storm-gradient {
+    background: linear-gradient(135deg, rgba(2, 6, 23, 0.98), rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.82));
+  }
+
+  .cloud-gradient {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(51, 65, 85, 0.7), rgba(14, 165, 233, 0.28));
+  }
+
+  .app-shell {
+    position: relative;
+    min-height: 100vh;
+  }
+
+  .app-shell::before,
+  .app-shell::after {
+    content: '';
+    position: fixed;
+    inset: auto;
+    pointer-events: none;
+    border-radius: 999px;
+    filter: blur(40px);
+    opacity: 0.4;
+    z-index: -1;
+  }
+
+  .app-shell::before {
+    width: 22rem;
+    height: 22rem;
+    top: -6rem;
+    left: -4rem;
+    background: rgba(14, 165, 233, 0.24);
+  }
+
+  .app-shell::after {
+    width: 26rem;
+    height: 26rem;
+    right: -8rem;
+    bottom: 2rem;
+    background: rgba(34, 211, 238, 0.15);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
