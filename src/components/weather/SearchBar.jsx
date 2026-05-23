@@ -53,7 +53,7 @@ export function SearchBar({ showRecent, onToggleRecent }) {
   };
 
   return (
-    <Card className="glass-card relative z-[90] w-full max-w-[52rem] overflow-visible rounded-[2rem] border-white/10 p-6 shadow-glow justify-self-stretch">
+    <Card className="glass-card relative z-[90] w-full min-w-0 max-w-none overflow-visible rounded-[2rem] border-white/10 p-5 shadow-glow sm:p-6 xl:max-w-[52rem] xl:justify-self-stretch">
       <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-cyan-400/10" />
       <div className="relative space-y-4">
         <form onSubmit={handleSubmit} className="space-y-3">
@@ -64,7 +64,7 @@ export function SearchBar({ showRecent, onToggleRecent }) {
                 value={value}
                 onChange={(event) => setValue(event.target.value)}
                 placeholder="Search a city e.g. Dubai, London, Tokyo"
-                className="h-14 border-white/10 bg-slate-950/25 pl-11 text-white placeholder:text-slate-300/45"
+                className="h-14 w-full min-w-0 border-white/10 bg-slate-950/25 pl-11 text-white placeholder:text-slate-300/45"
               />
               <AnimatePresence>
                 {value.trim().length >= 2 ? (
@@ -112,7 +112,7 @@ export function SearchBar({ showRecent, onToggleRecent }) {
                 ) : null}
               </AnimatePresence>
             </div>
-            <Button type="submit" className="h-14 rounded-2xl px-7 text-base">
+            <Button type="submit" className="h-14 w-full rounded-2xl px-7 text-base sm:w-auto">
               Search weather
             </Button>
           </div>
@@ -128,7 +128,7 @@ export function SearchBar({ showRecent, onToggleRecent }) {
               <Badge
                 key={`${item.lat}-${item.lon}`}
                 variant="secondary"
-                className="cursor-pointer border-white/10 bg-white/8 text-slate-100 transition hover:bg-white/12"
+                className="max-w-full cursor-pointer border-white/10 bg-white/8 text-slate-100 transition hover:bg-white/12"
                 onClick={() => loadWeatherByCoords(item.lat, item.lon, item)}
               >
                 {item.label}
@@ -156,7 +156,7 @@ export function SearchBar({ showRecent, onToggleRecent }) {
                   <Button
                     key={`${item.lat}-${item.lon}`}
                     variant="secondary"
-                    className="rounded-full px-4"
+                    className="max-w-full rounded-full px-4"
                     onClick={() => loadWeatherByCoords(item.lat, item.lon, item)}
                   >
                     {item.label}

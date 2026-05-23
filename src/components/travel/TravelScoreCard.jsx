@@ -57,18 +57,18 @@ export function TravelScoreCard() {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.35 }}
     >
-      <Card className="glass-card relative overflow-hidden rounded-[2rem] border-white/10 p-6">
+      <Card className="glass-card relative overflow-hidden rounded-[2rem] border-white/10 p-5 sm:p-6">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-transparent to-blue-500/10" />
         <div className="relative">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div>
               <p className="text-sm uppercase tracking-[0.24em] text-slate-300/65">Travel planner</p>
               <h3 className="mt-1 font-display text-3xl font-semibold text-white">Travel Readiness Score</h3>
               <p className="mt-2 text-sm text-slate-200/75">{scoreData.summary}</p>
             </div>
-            <div className="flex items-center gap-4 rounded-3xl border border-white/10 bg-white/5 px-5 py-4">
+            <div className="flex flex-col items-center gap-4 rounded-3xl border border-white/10 bg-white/5 px-4 py-4 sm:flex-row sm:px-5">
               <ScoreRing score={scoreData.score} color={scoreData.color} />
-              <div>
+              <div className="text-center sm:text-left">
                 <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-500/10 px-3 py-1 text-xs uppercase tracking-[0.16em] text-cyan-100">
                   <Compass className="h-3.5 w-3.5" />
                   {scoreData.level}
@@ -78,7 +78,7 @@ export function TravelScoreCard() {
             </div>
           </div>
 
-          <Separator className="my-6 bg-white/10" />
+          <Separator className="my-5 bg-white/10" />
           <ScoreFactors positives={scoreData.positives} negatives={scoreData.negatives} />
         </div>
       </Card>

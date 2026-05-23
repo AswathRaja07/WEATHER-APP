@@ -2,7 +2,7 @@ import { CheckCircle2, XCircle } from 'lucide-react';
 
 export function ScoreFactors({ positives = [], negatives = [] }) {
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 lg:grid-cols-2">
       <div className="rounded-2xl border border-emerald-300/20 bg-emerald-500/10 p-4">
         <p className="text-xs uppercase tracking-[0.18em] text-emerald-100/80">Positive factors</p>
         <div className="mt-3 space-y-2">

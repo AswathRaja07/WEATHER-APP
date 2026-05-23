@@ -67,22 +67,22 @@ export function Navbar() {
 
           <Separator className="hidden h-8 w-px bg-white/10 lg:block" orientation="vertical" />
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap sm:overflow-x-auto sm:pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0">
             <Tooltip content="Switch between metric and imperial units.">
-              <Button variant="secondary" className="rounded-2xl" onClick={() => setUnit(unit === 'metric' ? 'imperial' : 'metric')}>
+              <Button variant="secondary" className="rounded-2xl whitespace-nowrap" onClick={() => setUnit(unit === 'metric' ? 'imperial' : 'metric')}>
                 <Gauge className="h-4 w-4" />
                 {unit === 'metric' ? '°C' : '°F'}
               </Button>
             </Tooltip>
 
-            <Button variant="outline" className="rounded-2xl" onClick={loadCurrentLocation}>
+            <Button variant="outline" className="rounded-2xl whitespace-nowrap" onClick={loadCurrentLocation}>
               <MapPin className="h-4 w-4" />
               Refresh location
             </Button>
 
             <DropdownMenu>
               <DropdownMenuTrigger>
-                <Button variant="secondary" className="rounded-2xl">
+                <Button variant="secondary" className="rounded-2xl whitespace-nowrap">
                   <Settings2 className="h-4 w-4" />
                   Recent cities
                 </Button>
@@ -108,7 +108,7 @@ export function Navbar() {
             <Dialog>
               <DialogTrigger>
                 {({ setOpen }) => (
-                  <Button variant="ghost" className="rounded-2xl" onClick={() => setOpen(true)}>
+                  <Button variant="ghost" className="rounded-2xl whitespace-nowrap" onClick={() => setOpen(true)}>
                     Help
                   </Button>
                 )}
